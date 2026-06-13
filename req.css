@@ -1,0 +1,129 @@
+:root{
+  --deep-blue:rgba(135, 207, 235, 0.685);
+  --brand-blue:#2575fc;
+  --brand-black:black;
+  --brand-purple:#6a11cb;
+  --deep-red:rgba(255, 0, 0, 0.671);
+  --accent-yellow: #ddbc2a;
+}
+
+/* Reset */
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  min-height: 50vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container */
+.container {
+  background: #fff;
+  max-width: 550px;
+  width: 90%;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  text-align: center;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.container h1 {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.required {
+  color: red;
+  font-weight: bold;
+  margin-left: 5px;
+}
+
+/* Option Cards */
+.option-card {
+  display: block;
+  border-radius: 16px;
+  margin: 15px 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* Hide radio */
+.option-card input[type="radio"] {
+  display: none;
+}
+
+/* Card content */
+.option-card .content {
+  background: #f9f9f9;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.option-card .content:hover {
+  border-color: #2575fc;
+  background: #f0f6ff;
+  transform: translateY(-3px);
+}
+
+.option-card h3 {
+  font-size: 1.2rem;
+  color: #222;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.option-card .logo {
+  font-size: 1.4rem;
+  margin-right: 8px;
+}
+
+.option-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Selected card */
+.option-card input[type="radio"]:checked + .content {
+  border: 2px solid #105adb;
+  background: #e8f1ff;
+  box-shadow: 0 0 12px rgba(37,117,252,0.3);
+}
+
+/* Confirm button */
+#btn {
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 25px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#btn:hover {
+  background: var(--brand-blue);
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

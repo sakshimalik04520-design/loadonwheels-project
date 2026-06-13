@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm Fare - LoadOnWheels</title>
+  <link rel="stylesheet" href="confirm.css">
+</head>
+<body>
+  <div class="card">
+    <h2>Booking Details✅</h2>
+
+    <div class="details">
+      <p><strong>Pickup:</strong> <span id="pickup">Loading...</span></p>
+      <p><strong>Drop:</strong> <span id="drop">Loading...</span></p>
+      <p><strong>Phone:</strong> <span id="phone">Loading...</span></p>
+      <p><strong>Date:</strong> <span id="date">Loading...</span></p>
+      <p><strong>Vehicle:</strong> Pickup 8 Feet</p>
+      <p><strong>Driver Contact:</strong> +91 9876543210</p>
+    </div>
+
+    <div class="fare">
+      Estimated Fare: ₹1<span id="fare"></span>
+    </div>
+
+    <button id="btn">
+        Confirm Booking
+    </button>
+    <a href="order.html" class="btn">Change Booking</a>
+  </div>
+
+  <script>
+    // Get stored values
+    const pickup = localStorage.getItem("pickup") || "Not Provided";
+    const drop = localStorage.getItem("drop") || "Not Provided";
+    const phone = localStorage.getItem("phone") || "Not Provided";
+    const date = localStorage.getItem("date") || "Not Provided";
+
+    // Fare calculation (base + text length * factor)
+    const baseFare = 50;
+    const fare = baseFare + (pickup.length + drop.length) * 10;
+
+    // Fill page with details
+    document.getElementById("pickup").innerText = pickup;
+    document.getElementById("drop").innerText = drop;
+    document.getElementById("phone").innerText = phone;
+    document.getElementById("date").innerText = date;
+    document.getElementById("fare").innerText = fare;
+    document.getElementById('btn').addEventListener('click', function() {
+    alert('Booking confirmed!\nDriver will contact you soon.');
+  });
+    
+  </script>
+</body>
+</html>

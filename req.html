@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Requirement - LoadOnWheels</title>
+  <link rel="stylesheet" href="req.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1>Help us serve you better!</h1>
+    <p class="subtitle">What are your requirements?<span class="required">*</span></p>
+
+    <form id="requirementsForm">
+      
+      <label class="option-card">
+        <input type="radio" name="requirement" value="personal" checked>
+        <div class="content">
+          <h3><span class="logo">🎧</span> Personal delivery services</h3>
+          <p>I require goods to be delivered for my personal use</p>
+        </div>
+      </label>
+
+      <label class="option-card">
+        <input type="radio" name="requirement" value="business">
+        <div class="content">
+          <h3><span class="logo">📦</span> Business delivery services</h3>
+          <p>I require goods to be delivered to or from my business</p>
+        </div>
+      </label>
+
+      <label class="option-card">
+        <input type="radio" name="requirement" value="house">
+        <div class="content">
+          <h3><span class="logo">🛋</span> House shifting</h3>
+          <p>I require assistance in packing and moving goods to a new house.</p>
+        </div>
+      </label>
+
+    </form>
+
+    <button id="btn" type="submit">Confirm</button>
+  </div>
+
+  <script>
+    document.getElementById("btn").addEventListener("click", function (e) {
+      e.preventDefault(); // Prevent default form submit
+      const selected = document.querySelector('input[name="requirement"]:checked');
+      if (selected) {
+        window.location.href = "order.html?requirement=" + selected.value;
+      } else {
+        alert("Please select a requirement.");
+      }
+    });
+  </script>
+</body>
+</html>

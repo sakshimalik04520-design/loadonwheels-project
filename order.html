@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order - LoadOnWheels</title>
+  <link rel="stylesheet" href="order.css">
+</head>
+<body>
+  <div class="form-container">
+    <form id="orderform">
+      <!-- Pickup Location -->
+      <div class="form-group">
+        <span class="icon green">&#x1F7E2;</span>
+        <input type="text" id="pickup" placeholder="Pickup Location*" required>
+      </div>
+
+      <!-- Drop Location -->
+      <div class="form-group">
+        <span class="icon red">&#x1F534;</span>
+        <input type="text" id="drop" placeholder="Drop Location*" required>
+      </div>
+
+      <!-- Phone Number -->
+      <div class="form-group">
+        <span class="icon">&#x1F4DE;</span>
+        <input type="tel" id="phone" placeholder="Phone Number*" required>
+      </div>
+
+      <!-- Shifting Date -->
+      <div class="form-group">
+        <span class="icon">&#x1F4C5;</span>
+        <input type="date" id="date" required>
+      </div>
+
+      <!-- Button -->
+      <button type="submit" class="btn" id="btn">Check Price →</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("orderform").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop form reload
+
+      // Get user inputs
+      const pickup = document.getElementById("pickup").value;
+      const drop = document.getElementById("drop").value;
+      const phone = document.getElementById("phone").value;
+      const date = document.getElementById("date").value;
+
+      // Save to localStorage
+      localStorage.setItem("pickup", pickup);
+      localStorage.setItem("drop", drop);
+      localStorage.setItem("phone", phone);
+      localStorage.setItem("date", date);
+
+      // Redirect to confirm page
+      window.location.href = "confirm.html";
+    });
+  </script>
+</body>
+</html>

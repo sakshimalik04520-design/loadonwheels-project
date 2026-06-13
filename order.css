@@ -1,0 +1,70 @@
+body{
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background:linear-gradient(135deg, #6a11cb, #2575fc); ;
+}
+/* Form Container */
+.form-container {
+  max-width: 450px;
+  min-height: 450px;
+  margin: 50px auto;
+  padding: 25px;
+  background:white;
+  border-radius: 15px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+  justify-content: center;
+}
+
+:root{
+  --deep-blue:rgba(135, 207, 235, 0.685);
+  --brand-blue:#2575fc;
+  --brand-black:black;
+  --brand-purple:#6a11cb;
+  --deep-red:rgba(255, 0, 0, 0.671);
+  --accent-yellow: #ddbc2a;
+}
+
+/* Form Groups */
+.form-group {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  padding: 20px 25px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.form-group .icon {
+  font-size: 20px;
+  margin-right: 10px;
+}
+
+.green { color: green; }
+.red { color: red; }
+
+/* Input Fields */
+input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 15px;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  padding: 15px;
+  background: #0066ff;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background:linear-gradient(135deg, #2575fc, #6a11cb);
+}
